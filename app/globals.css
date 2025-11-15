@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0b1220;
+  --foreground: #e5ebf5;
+}
+
+html, body, #__next {
+  height: 100%;
+}
+
+body {
+  color: var(--foreground);
+  background: radial-gradient(1200px 600px at 80% -10%, rgba(67, 94, 160, 0.25), rgba(0,0,0,0)),
+              radial-gradient(900px 500px at -10% 0%, rgba(125, 211, 252, 0.25), rgba(0,0,0,0)),
+              var(--background);
+}
+
+/* Subtle animated grain for depth */
+.grain:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0 0 .02 .03 .02 0 0'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+  animation: grainMove 12s linear infinite;
+}
+
+@keyframes grainMove {
+  0% { transform: translate3d(0,0,0); }
+  100% { transform: translate3d(-60px,-60px,0); }
+}
+
+/* Focus styles for accessibility */
+:focus-visible {
+  outline: 2px solid rgb(125 211 252);
+  outline-offset: 2px;
+}
